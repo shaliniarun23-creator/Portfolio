@@ -8,8 +8,8 @@ import plotly.express as px
 # ------------------------------------------------------------
 
 st.set_page_config(
-    page_title="Dr. Shalini Arun Prakash | Portfolio",
-    page_icon="🩺",
+    page_title="Shalini Arun Prakash | Portfolio",
+    page_icon="✨",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -21,20 +21,26 @@ st.set_page_config(
 BASE_DIR = Path(__file__).parent
 ASSETS_DIR = BASE_DIR / "assets"
 RESUME_PATH = ASSETS_DIR / "resume.pdf"
-PROFILE_PHOTO_PATH = ASSETS_DIR / "profile_photo.png"
 
 # ------------------------------------------------------------
-# CUSTOM CSS
+# CSS
 # ------------------------------------------------------------
 
 st.markdown(
     """
     <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+    html, body, [class*="css"] {
+        font-family: 'Inter', sans-serif;
+    }
+
     .stApp {
         background:
-            radial-gradient(circle at top left, rgba(56, 189, 248, 0.15), transparent 32%),
-            radial-gradient(circle at top right, rgba(20, 184, 166, 0.12), transparent 30%),
-            linear-gradient(135deg, #07111f 0%, #0b1728 45%, #101827 100%);
+            radial-gradient(circle at 5% 10%, rgba(255, 87, 127, 0.22), transparent 27%),
+            radial-gradient(circle at 88% 8%, rgba(0, 215, 255, 0.20), transparent 28%),
+            radial-gradient(circle at 70% 90%, rgba(139, 92, 246, 0.22), transparent 34%),
+            linear-gradient(135deg, #080816 0%, #0b1020 45%, #111827 100%);
         color: #f8fafc;
     }
 
@@ -44,252 +50,336 @@ st.markdown(
 
     .block-container {
         padding-top: 2rem;
-        padding-bottom: 2.5rem;
-        max-width: 1280px;
+        padding-bottom: 3rem;
+        max-width: 1320px;
+    }
+
+    section[data-testid="stSidebar"] {
+        background:
+            linear-gradient(180deg, rgba(15, 23, 42, 0.98), rgba(2, 6, 23, 0.96));
+        border-right: 1px solid rgba(255,255,255,0.08);
+    }
+
+    section[data-testid="stSidebar"] * {
+        color: #e5e7eb !important;
     }
 
     h1, h2, h3, h4 {
         color: #ffffff !important;
-        letter-spacing: -0.02em;
+        letter-spacing: -0.04em;
     }
 
     p, li, span, div {
-        color: #dbe7f3;
+        color: #dbeafe;
     }
 
-    .hero-card {
-        padding: 3.2rem;
-        border-radius: 30px;
+    .hero-wrap {
+        position: relative;
+        overflow: hidden;
+        padding: 3.4rem;
+        border-radius: 36px;
         background:
-            linear-gradient(135deg, rgba(15, 35, 61, 0.96), rgba(7, 17, 31, 0.96));
-        border: 1px solid rgba(148, 197, 255, 0.22);
-        box-shadow: 0 24px 80px rgba(0, 0, 0, 0.36);
-        margin-bottom: 1.5rem;
+            linear-gradient(135deg, rgba(255,255,255,0.13), rgba(255,255,255,0.045)),
+            url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=85');
+        background-size: cover;
+        background-position: center;
+        border: 1px solid rgba(255,255,255,0.16);
+        box-shadow: 0 30px 95px rgba(0,0,0,0.42);
+        margin-bottom: 1.8rem;
+    }
+
+    .hero-overlay {
+        position: absolute;
+        inset: 0;
+        background:
+            linear-gradient(90deg, rgba(2,6,23,0.92), rgba(2,6,23,0.70), rgba(2,6,23,0.35));
+        z-index: 0;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 1;
+        max-width: 860px;
+    }
+
+    .eyebrow {
+        display: inline-block;
+        padding: 0.45rem 0.85rem;
+        border-radius: 999px;
+        color: #03111f;
+        background: linear-gradient(90deg, #67e8f9, #f9a8d4, #fde68a);
+        font-weight: 900;
+        font-size: 0.76rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 1.2rem;
     }
 
     .hero-title {
-        font-size: 3.1rem;
-        font-weight: 850;
-        line-height: 1.06;
+        font-size: 4rem;
+        line-height: 0.98;
+        font-weight: 950;
         color: #ffffff;
-        margin-bottom: 0.75rem;
+        margin-bottom: 1rem;
+        text-shadow: 0 8px 40px rgba(0,0,0,0.38);
     }
 
     .hero-subtitle {
-        font-size: 1.16rem;
-        color: #9be7ff;
-        font-weight: 650;
-        margin-bottom: 1.25rem;
+        font-size: 1.2rem;
+        color: #a7f3d0;
+        font-weight: 800;
+        margin-bottom: 1.2rem;
     }
 
     .hero-text {
-        font-size: 1.03rem;
-        line-height: 1.72;
-        color: #dbe7f3;
-        max-width: 980px;
-    }
-
-    .hero-image {
-        width: 100%;
-        height: 340px;
-        object-fit: cover;
-        border-radius: 30px;
-        border: 1px solid rgba(255,255,255,0.13);
-        box-shadow: 0 22px 60px rgba(0,0,0,0.34);
-        margin-bottom: 2rem;
-        opacity: 0.92;
+        font-size: 1.05rem;
+        line-height: 1.75;
+        color: #e0f2fe;
+        max-width: 820px;
     }
 
     .badge {
         display: inline-block;
-        padding: 0.44rem 0.78rem;
-        margin: 0.22rem 0.25rem 0.22rem 0;
+        padding: 0.48rem 0.85rem;
+        margin: 0.24rem 0.28rem 0.24rem 0;
         border-radius: 999px;
-        background: rgba(56, 189, 248, 0.12);
-        color: #c8f2ff;
-        border: 1px solid rgba(56, 189, 248, 0.28);
+        background: rgba(255,255,255,0.10);
+        color: #eff6ff;
+        border: 1px solid rgba(255,255,255,0.16);
         font-size: 0.82rem;
-        font-weight: 650;
+        font-weight: 750;
+        backdrop-filter: blur(10px);
     }
 
-    .badge-gold {
-        background: rgba(245, 158, 11, 0.13);
-        color: #ffe2a7;
-        border: 1px solid rgba(245, 158, 11, 0.30);
+    .badge-pink {
+        background: rgba(244, 114, 182, 0.15);
+        color: #fbcfe8;
+        border: 1px solid rgba(244, 114, 182, 0.34);
+    }
+
+    .badge-cyan {
+        background: rgba(34, 211, 238, 0.14);
+        color: #cffafe;
+        border: 1px solid rgba(34, 211, 238, 0.34);
     }
 
     .badge-green {
-        background: rgba(16, 185, 129, 0.13);
-        color: #afffe0;
-        border: 1px solid rgba(16, 185, 129, 0.28);
+        background: rgba(52, 211, 153, 0.14);
+        color: #bbf7d0;
+        border: 1px solid rgba(52, 211, 153, 0.34);
     }
 
     .metric-card {
-        background: rgba(255, 255, 255, 0.065);
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        border-radius: 22px;
-        padding: 1.25rem;
-        min-height: 138px;
-        box-shadow: 0 14px 42px rgba(0, 0, 0, 0.22);
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.045));
+        border: 1px solid rgba(255,255,255,0.13);
+        border-radius: 26px;
+        padding: 1.35rem;
+        min-height: 145px;
+        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.25);
         margin-bottom: 1rem;
     }
 
+    .metric-card:before {
+        content: "";
+        position: absolute;
+        width: 120px;
+        height: 120px;
+        right: -35px;
+        top: -35px;
+        background: radial-gradient(circle, rgba(103,232,249,0.35), transparent 70%);
+    }
+
     .metric-value {
-        font-size: 2rem;
-        font-weight: 850;
+        font-size: 2.25rem;
+        font-weight: 950;
         color: #ffffff;
         margin-bottom: 0.38rem;
     }
 
     .metric-label {
         font-size: 0.9rem;
-        color: #bfd0e4;
-        line-height: 1.38;
+        color: #cbd5e1;
+        line-height: 1.42;
+        position: relative;
+        z-index: 1;
     }
 
     .section-title {
-        font-size: 2.05rem;
-        font-weight: 850;
+        font-size: 2.25rem;
+        font-weight: 950;
         color: #ffffff;
-        margin-top: 2.65rem;
+        margin-top: 2.7rem;
         margin-bottom: 0.55rem;
     }
 
     .section-caption {
-        color: #afbed0;
+        color: #bfdbfe;
         font-size: 1rem;
         margin-bottom: 1.35rem;
+        line-height: 1.6;
+        max-width: 920px;
+    }
+
+    .focus-card {
+        position: relative;
+        overflow: hidden;
+        min-height: 230px;
+        border-radius: 30px;
+        border: 1px solid rgba(255,255,255,0.16);
+        box-shadow: 0 20px 60px rgba(0,0,0,0.32);
+        padding: 1.5rem;
+        background-size: cover;
+        background-position: center;
+        margin-bottom: 1rem;
+    }
+
+    .focus-card:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(2,6,23,0.20), rgba(2,6,23,0.88));
+        z-index: 0;
+    }
+
+    .focus-inner {
+        position: relative;
+        z-index: 1;
+        margin-top: 5.4rem;
+    }
+
+    .focus-title {
+        font-size: 1.35rem;
+        font-weight: 950;
+        color: #ffffff;
+        margin-bottom: 0.55rem;
+    }
+
+    .focus-text {
+        color: #dbeafe;
         line-height: 1.55;
+        font-size: 0.95rem;
     }
 
     .project-card {
-        background: linear-gradient(180deg, rgba(255,255,255,0.078), rgba(255,255,255,0.038));
-        border: 1px solid rgba(255,255,255,0.12);
-        border-radius: 26px;
-        padding: 1.35rem;
-        margin-bottom: 1rem;
-        box-shadow: 0 16px 48px rgba(0, 0, 0, 0.25);
+        overflow: hidden;
+        background: linear-gradient(145deg, rgba(255,255,255,0.11), rgba(255,255,255,0.042));
+        border: 1px solid rgba(255,255,255,0.14);
+        border-radius: 30px;
+        padding: 0;
+        margin-bottom: 1.1rem;
+        box-shadow: 0 20px 62px rgba(0, 0, 0, 0.28);
     }
 
     .project-img {
-        width:100%;
-        height:225px;
-        object-fit:cover;
-        border-radius:20px;
-        margin-bottom:1rem;
-        border:1px solid rgba(255,255,255,0.12);
+        width: 100%;
+        height: 245px;
+        object-fit: cover;
+        border-bottom: 1px solid rgba(255,255,255,0.12);
         opacity: 0.94;
+    }
+
+    .project-body {
+        padding: 1.35rem 1.45rem 1.5rem 1.45rem;
     }
 
     .project-title {
         font-size: 1.35rem;
-        font-weight: 850;
+        line-height: 1.18;
+        font-weight: 950;
         color: #ffffff;
         margin-bottom: 0.45rem;
     }
 
     .project-meta {
-        font-size: 0.9rem;
-        color: #9be7ff;
-        font-weight: 650;
-        margin-bottom: 0.8rem;
+        font-size: 0.86rem;
+        color: #67e8f9;
+        font-weight: 800;
+        margin-bottom: 0.85rem;
     }
 
     .project-summary {
         font-size: 0.96rem;
-        color: #dbe7f3;
+        color: #dbeafe;
         line-height: 1.6;
-        margin-bottom: 0.8rem;
+        margin-bottom: 0.85rem;
     }
 
     .timeline-card {
-        border-left: 3px solid #38bdf8;
-        background: rgba(255,255,255,0.06);
-        padding: 1rem 1.2rem;
-        border-radius: 0 18px 18px 0;
+        position: relative;
+        background: linear-gradient(145deg, rgba(255,255,255,0.105), rgba(255,255,255,0.04));
+        padding: 1.2rem 1.35rem 1.2rem 1.5rem;
+        border-radius: 26px;
+        border: 1px solid rgba(255,255,255,0.13);
         margin-bottom: 1rem;
-        box-shadow: 0 12px 34px rgba(0,0,0,0.18);
+        box-shadow: 0 16px 45px rgba(0,0,0,0.22);
+    }
+
+    .timeline-card:before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 18px;
+        bottom: 18px;
+        width: 5px;
+        border-radius: 999px;
+        background: linear-gradient(180deg, #67e8f9, #f472b6, #facc15);
     }
 
     .timeline-title {
-        font-size: 1.1rem;
-        font-weight: 850;
+        font-size: 1.13rem;
+        font-weight: 950;
         color: #ffffff;
     }
 
     .timeline-meta {
-        color: #9be7ff;
+        color: #a7f3d0;
         font-size: 0.9rem;
         margin-bottom: 0.5rem;
-        font-weight: 600;
+        font-weight: 750;
     }
 
-    .warning-box {
-        background: rgba(245, 158, 11, 0.11);
-        border: 1px solid rgba(245, 158, 11, 0.35);
-        padding: 1rem 1.2rem;
-        border-radius: 18px;
-        color: #ffe4ad;
-        margin-bottom: 1rem;
+    .contact-card {
+        background: linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.045));
+        border: 1px solid rgba(255,255,255,0.14);
+        border-radius: 30px;
+        padding: 1.6rem;
+        box-shadow: 0 22px 60px rgba(0,0,0,0.30);
+        min-height: 300px;
     }
 
-    .focus-card {
-        background: rgba(255,255,255,0.062);
-        border: 1px solid rgba(255,255,255,0.12);
-        border-radius: 24px;
-        padding: 1.3rem;
-        min-height: 178px;
-        box-shadow: 0 16px 42px rgba(0,0,0,0.22);
-        margin-bottom: 1rem;
-    }
-
-    .focus-title {
-        font-size: 1.25rem;
-        font-weight: 850;
-        color: #ffffff;
-        margin-bottom: 0.6rem;
-    }
-
-    .focus-text {
-        color: #dbe7f3;
-        line-height: 1.6;
-        font-size: 0.95rem;
-    }
-
-    .stSelectbox label, .stMultiSelect label, .stRadio label {
+    .stSelectbox label, .stMultiSelect label, .stRadio label, .stTextInput label {
         color: #ffffff !important;
-        font-weight: 700;
+        font-weight: 800;
     }
 
     div[data-testid="stExpander"] {
-        background: rgba(255,255,255,0.055);
+        background: rgba(255,255,255,0.07);
         border: 1px solid rgba(255,255,255,0.12);
-        border-radius: 18px;
+        border-radius: 22px;
         overflow: hidden;
         margin-bottom: 1rem;
     }
 
     div[data-testid="stExpander"] summary {
         color: #ffffff !important;
-        font-weight: 850;
+        font-weight: 900;
     }
 
     .stDownloadButton button {
-        background: linear-gradient(90deg, #38bdf8, #14b8a6);
+        background: linear-gradient(90deg, #67e8f9, #f9a8d4, #fde68a);
         color: #03111f;
         border-radius: 999px;
         border: none;
-        padding: 0.72rem 1.2rem;
-        font-weight: 850;
+        padding: 0.78rem 1.25rem;
+        font-weight: 950;
+        box-shadow: 0 14px 40px rgba(103,232,249,0.14);
     }
 
-    .stButton button {
-        background: rgba(255,255,255,0.08);
-        color: #ffffff;
-        border: 1px solid rgba(255,255,255,0.2);
-        border-radius: 999px;
-        padding: 0.6rem 1rem;
-        font-weight: 700;
+    .stDataFrame {
+        border-radius: 24px;
+        overflow: hidden;
     }
 
     hr {
@@ -324,7 +414,7 @@ projects = [
         "category": "Healthcare & Digital Health",
         "location": "Singapore",
         "context": "SingHealth-focused academic consulting project",
-        "image": "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1200&q=80",
+        "image": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=1400&q=85",
         "summary": "Designed a healthcare digital transformation roadmap focused on interoperability, workflow standardisation, KPI governance, digital adoption and patient journey improvement.",
         "problem": "Hospitals often face fragmented workflows, uneven digital adoption, interoperability gaps and weak KPI visibility across patient-facing and back-office processes.",
         "role": "Conducted research, synthesised expert and patient inputs, assessed workflow adoption gaps and structured the SMART-DX transformation framework.",
@@ -350,7 +440,7 @@ projects = [
         "category": "Life Sciences & Pharma Strategy",
         "location": "Dubai",
         "context": "Global strategy project",
-        "image": "https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=1200&q=80",
+        "image": "https://images.unsplash.com/photo-1579154341098-e4e158cc7f55?auto=format&fit=crop&w=1400&q=85",
         "summary": "Analysed U.S. oncology market opportunity, competitive landscape, commercial positioning and investment logic for a new prostate cancer drug context.",
         "problem": "Pharma market entry requires clarity on market attractiveness, competitive differentiation, pricing logic, stakeholder access and investment feasibility.",
         "role": "Worked on market intelligence, competitive benchmarking, financial modelling and commercial strategy framing.",
@@ -376,7 +466,7 @@ projects = [
         "category": "AI, Product & Digital Innovation",
         "location": "UAE",
         "context": "AI-enabled B2B2C education/product strategy",
-        "image": "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=80",
+        "image": "https://images.unsplash.com/photo-1553729459-efe14ef6055d?auto=format&fit=crop&w=1400&q=85",
         "summary": "Designed a scalable AI-enabled financial literacy model for students, parents, schools and CSR partners with structured learning journeys and implementation logic.",
         "problem": "Financial literacy gaps among school-aged learners are driven by curriculum gaps, behavioural gaps, parental engagement gaps and system constraints.",
         "role": "Structured the product concept, stakeholder model, MVP logic, journey maps, service blueprint and scale roadmap.",
@@ -402,7 +492,7 @@ projects = [
         "category": "Healthcare Strategy & Operations",
         "location": "UAE",
         "context": "Healthcare growth and operating model project",
-        "image": "https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1200&q=80",
+        "image": "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1400&q=85",
         "summary": "Assessed growth potential, patient journey, referral pathways, pricing sensitivity and operational bottlenecks for a premium healthcare services context.",
         "problem": "Healthcare service growth can be constrained by unclear patient acquisition pathways, pricing friction, operational bottlenecks and inconsistent service conversion.",
         "role": "Supported market and operational analysis using primary research, benchmarking and patient journey assessment.",
@@ -428,7 +518,7 @@ projects = [
         "category": "Transformation & Enterprise Systems",
         "location": "Dubai",
         "context": "SAP transformation RFP and commercial model",
-        "image": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80",
+        "image": "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1400&q=85",
         "summary": "Structured AS-IS / TO-BE workflows, SAP-aligned operating blueprints, data migration logic and commercial proposal for enterprise transformation.",
         "problem": "Enterprise transformation requires clear process design, data readiness, governance, cost logic and implementation sequencing across functions.",
         "role": "Mapped business requirements, process dependencies, data entities and commercial proposal logic.",
@@ -454,7 +544,7 @@ projects = [
         "category": "Supply Chain & Emerging Technology",
         "location": "Dubai",
         "context": "Emerging technology strategy project",
-        "image": "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1200&q=80",
+        "image": "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1400&q=85",
         "summary": "Assessed how AI, blockchain, AR/VR and drones can improve trade visibility, logistics efficiency, documentation speed and operational resilience.",
         "problem": "Trade and logistics ecosystems face inefficiencies across documentation, customs, visibility, yard planning and asset monitoring.",
         "role": "Conducted use-case analysis, operating model assessment and technology-to-business-impact mapping.",
@@ -480,7 +570,7 @@ projects = [
         "category": "Startup, Operations & Revenue",
         "location": "India",
         "context": "Co-founder and operations lead experience | Jan 2024 – Jan 2025",
-        "image": "https://images.unsplash.com/photo-1518600506278-4e8ef466b810?auto=format&fit=crop&w=1200&q=80",
+        "image": "https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=1400&q=85",
         "summary": "Built and operated a multi-sport play area business, driving revenue growth, partnerships, operations, pricing and utilization tracking.",
         "problem": "Early-stage businesses require disciplined execution across customer acquisition, pricing, scheduling, vendor management and daily operations.",
         "role": "Co-founded the venture and handled operations, revenue tracking, partnerships, vendors and customer engagement from Jan 2024 to Jan 2025.",
@@ -506,7 +596,7 @@ projects = [
         "category": "EdTech, Communication & Performance",
         "location": "India",
         "context": "Academic Specialist – Biology",
-        "image": "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=80",
+        "image": "https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?auto=format&fit=crop&w=1400&q=85",
         "summary": "Delivered high-volume live learning sessions, supported learner engagement and contributed to performance-driven conversion outcomes.",
         "problem": "Large-scale EdTech delivery requires consistency, communication quality, learner engagement and data-backed performance improvement.",
         "role": "Delivered live academic sessions, analysed learner performance and supported engagement-led conversion outcomes.",
@@ -532,7 +622,7 @@ projects = [
         "category": "Research, Analytics & AI Adoption",
         "location": "Academic research",
         "context": "Research Methods / SmartPLS project",
-        "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
+        "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=85",
         "summary": "Developed and analysed an AI adoption research model using the Theory of Planned Behavior with trust as a mediating variable.",
         "problem": "AI adoption is influenced by behavioural, trust, risk, self-efficacy and social expectation factors, requiring structured research modelling.",
         "role": "Designed the research model, reviewed literature, generated/analysed data and interpreted SmartPLS outputs.",
@@ -626,7 +716,7 @@ volunteer_experience = [
         "title": "Volunteer – Industry Connect Event",
         "year": "2025",
         "organization": "SP Jain School of Global Management | Dubai, UAE",
-        "image": "https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=1200&q=80",
+        "image": "https://images.unsplash.com/photo-1515169067865-5387ec356754?auto=format&fit=crop&w=1400&q=85",
         "summary": "Assisted in organizing the session “Coping with Agility and Strategic Decision Making,” connecting students with industry leaders.",
         "skills": ["Industry engagement", "Event coordination", "Stakeholder communication", "Student-industry interface"]
     },
@@ -634,7 +724,7 @@ volunteer_experience = [
         "title": "Volunteer – Business Conclave: Industry Readiness",
         "year": "2025",
         "organization": "SP Jain School of Global Management | Dubai, UAE",
-        "image": "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1200&q=80",
+        "image": "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1400&q=85",
         "summary": "Supported logistics and coordination for a leadership-focused industry readiness conclave themed “Spotlight on Tomorrow’s Leaders.”",
         "skills": ["Logistics coordination", "Leadership event support", "Execution discipline", "Participant management"]
     },
@@ -642,7 +732,7 @@ volunteer_experience = [
         "title": "Volunteer – OMFS Awareness Marathon",
         "year": "2018",
         "organization": "Oral & Maxillofacial Surgery Awareness Initiative | Chennai, India",
-        "image": "https://images.unsplash.com/photo-1530137073520-9c0a8eaa5959?auto=format&fit=crop&w=1200&q=80",
+        "image": "https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=1400&q=85",
         "summary": "Contributed to oral and maxillofacial health awareness through a large-scale public event supported by multi-institution volunteers.",
         "skills": ["Public health outreach", "Large-scale event support", "Participant guidance", "Healthcare awareness"]
     },
@@ -650,7 +740,7 @@ volunteer_experience = [
         "title": "Volunteer – Anti-Tobacco Awareness Human Chain",
         "year": "2019",
         "organization": "Cancer Institute, Adyar / Chennai, India",
-        "image": "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1200&q=80",
+        "image": "https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=1400&q=85",
         "summary": "Participated in a public health initiative promoting anti-tobacco awareness and preventive health education.",
         "skills": ["Preventive health awareness", "Community engagement", "Public health communication", "Social impact"]
     },
@@ -658,14 +748,14 @@ volunteer_experience = [
         "title": "Community Service Leadership",
         "year": "School Leadership",
         "organization": "St. John’s Matriculation Higher Secondary School | Chennai, India",
-        "image": "https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?auto=format&fit=crop&w=1200&q=80",
+        "image": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1400&q=85",
         "summary": "Led community service initiatives and coordinated student participation in social outreach programs.",
         "skills": ["Community service", "Student coordination", "Social outreach", "Leadership"]
     },
 ]
 
 # ------------------------------------------------------------
-# HELPER FUNCTIONS
+# HELPERS
 # ------------------------------------------------------------
 
 def render_badges(items, style="badge"):
@@ -688,23 +778,23 @@ def render_metric_card(value, label):
 
 
 def render_project_card(project):
-    image_url = project.get("image", "")
-
     st.markdown(
         f"""
         <div class="project-card">
-            <img src="{image_url}" class="project-img">
-            <div class="project-title">{project["title"]}</div>
-            <div class="project-meta">{project["category"]} · {project["location"]}</div>
-            <div class="project-summary">{project["summary"]}</div>
+            <img src="{project["image"]}" class="project-img">
+            <div class="project-body">
+                <div class="project-title">{project["title"]}</div>
+                <div class="project-meta">{project["category"]} · {project["location"]}</div>
+                <div class="project-summary">{project["summary"]}</div>
+            </div>
         </div>
         """,
         unsafe_allow_html=True
     )
 
-    render_badges(project["frameworks"][:5])
+    render_badges(project["frameworks"][:5], "badge-cyan")
 
-    with st.expander("Open detailed case study"):
+    with st.expander("Explore case study"):
         c1, c2 = st.columns([1, 1])
 
         with c1:
@@ -729,7 +819,7 @@ def render_project_card(project):
             st.markdown("#### Tools")
             render_badges(project["tools"], "badge-green")
 
-            st.markdown("#### Business / Career Relevance")
+            st.markdown("#### Career Relevance")
             st.write(project["impact"])
 
         st.markdown("#### Suggested Portfolio Visuals")
@@ -741,9 +831,11 @@ def render_volunteer_card(item):
         f"""
         <div class="project-card">
             <img src="{item["image"]}" class="project-img">
-            <div class="project-title">{item["title"]}</div>
-            <div class="project-meta">{item["year"]} · {item["organization"]}</div>
-            <div class="project-summary">{item["summary"]}</div>
+            <div class="project-body">
+                <div class="project-title">{item["title"]}</div>
+                <div class="project-meta">{item["year"]} · {item["organization"]}</div>
+                <div class="project-summary">{item["summary"]}</div>
+            </div>
         </div>
         """,
         unsafe_allow_html=True
@@ -761,17 +853,19 @@ def make_project_category_chart():
         x="Category",
         y="Count",
         text="Count",
-        title="Portfolio Coverage by Capability Area"
+        title="Portfolio Coverage by Capability Area",
+        color="Category",
     )
 
     fig.update_layout(
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
-        font_color="#dbe7f3",
+        font_color="#dbeafe",
         title_font_color="#ffffff",
         xaxis_tickangle=-30,
-        height=430,
-        margin=dict(l=20, r=20, t=60, b=90)
+        height=450,
+        showlegend=False,
+        margin=dict(l=20, r=20, t=60, b=110)
     )
 
     fig.update_traces(textposition="outside")
@@ -804,19 +898,15 @@ def make_career_journey_chart():
         y="Y",
         text="Stage",
         hover_name="Stage",
-        hover_data={
-            "Focus": True,
-            "Order": False,
-            "Y": False
-        },
+        hover_data={"Focus": True, "Order": False, "Y": False},
         markers=True,
         title="Career Journey Narrative"
     )
 
     fig.update_traces(
         textposition="top center",
-        marker_size=14,
-        line_width=4
+        marker_size=16,
+        line_width=5
     )
 
     fig.update_yaxes(visible=False)
@@ -825,10 +915,10 @@ def make_career_journey_chart():
     fig.update_layout(
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
-        font_color="#dbe7f3",
+        font_color="#dbeafe",
         title_font_color="#ffffff",
         showlegend=False,
-        height=350,
+        height=355,
         margin=dict(l=20, r=20, t=70, b=20)
     )
 
@@ -840,9 +930,9 @@ def make_career_journey_chart():
 # ------------------------------------------------------------
 
 with st.sidebar:
-    st.markdown("## Portfolio Navigation")
+    st.markdown("## ✨ Portfolio")
     page = st.radio(
-        "Go to",
+        "Navigate",
         [
             "Home",
             "Projects",
@@ -850,57 +940,48 @@ with st.sidebar:
             "Skills",
             "Achievements",
             "Volunteer Work",
-            "Evidence Vault",
             "Contact"
         ]
     )
 
     st.markdown("---")
-    st.markdown("### Profile")
-    st.write("Dr. Shalini Arun Prakash")
+    st.markdown("### Shalini Arun Prakash")
     st.write("BDS + Global MBA")
     st.write("Healthcare Strategy · Digital Health · Operations")
 
     st.markdown("---")
-    st.markdown("### Quick Filters")
     selected_categories = st.multiselect(
-        "Project categories",
+        "Filter projects",
         sorted(list(set([p["category"] for p in projects]))),
         default=[]
     )
 
 # ------------------------------------------------------------
-# HOME PAGE
+# HOME
 # ------------------------------------------------------------
 
 if page == "Home":
     st.markdown(
         """
-        <div class="hero-card">
-            <div class="hero-title">Dr. Shalini Arun Prakash</div>
-            <div class="hero-subtitle">Healthcare Strategy · Digital Health · Life Sciences · Operations · AI-Enabled Business Projects</div>
-            <div class="hero-text">
-                BDS + Global MBA professional with experience across clinical healthcare, EdTech, startup operations,
-                healthcare transformation, life sciences strategy, enterprise transformation and AI-enabled product design.
-                This portfolio brings together selected achievements, consulting-style projects, research work, execution experience
-                and evidence of business impact.
+        <div class="hero-wrap">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <div class="eyebrow">Healthcare × Strategy × Execution × AI</div>
+                <div class="hero-title">I turn complex problems into structured, human-centered business solutions.</div>
+                <div class="hero-subtitle">Shalini Arun Prakash · BDS + Global MBA</div>
+                <div class="hero-text">
+                    A portfolio spanning healthcare transformation, life sciences strategy, EdTech delivery,
+                    startup operations, AI-enabled product thinking, enterprise transformation and research.
+                    Built to show not just what I have done, but how I think, structure, execute and create impact.
+                </div>
+                <br>
+                <span class="badge badge-cyan">Digital Health</span>
+                <span class="badge badge-pink">Life Sciences Strategy</span>
+                <span class="badge badge-green">Startup Execution</span>
+                <span class="badge">AI + Analytics</span>
+                <span class="badge">Operations</span>
             </div>
-            <br>
-            <span class="badge">BDS</span>
-            <span class="badge">Global MBA</span>
-            <span class="badge">Healthcare Strategy</span>
-            <span class="badge">Digital Transformation</span>
-            <span class="badge badge-gold">Startup Operations</span>
-            <span class="badge badge-green">AI + Analytics</span>
         </div>
-        """,
-        unsafe_allow_html=True
-    )
-
-    st.markdown(
-        """
-        <img class="hero-image"
-        src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1600&q=80">
         """,
         unsafe_allow_html=True
     )
@@ -915,16 +996,9 @@ if page == "Home":
         with cols[i]:
             render_metric_card(value, label)
 
-    st.markdown('<div class="section-title">Career Journey</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-title">Signature Capability Areas</div>', unsafe_allow_html=True)
     st.markdown(
-        '<div class="section-caption">A structured view of the transition from clinical practice to strategy, operations and digital health.</div>',
-        unsafe_allow_html=True
-    )
-    st.plotly_chart(make_career_journey_chart(), use_container_width=True)
-
-    st.markdown('<div class="section-title">Featured Portfolio Areas</div>', unsafe_allow_html=True)
-    st.markdown(
-        '<div class="section-caption">The portfolio is organised around proof of capability, not just job titles.</div>',
+        '<div class="section-caption">The portfolio is designed like a case room: quick strategic overview first, detailed project evidence next.</div>',
         unsafe_allow_html=True
     )
 
@@ -933,10 +1007,10 @@ if page == "Home":
     with c1:
         st.markdown(
             """
-            <div class="focus-card">
-                <div class="focus-title">Healthcare & Digital Health</div>
-                <div class="focus-text">
-                Smart Hospitals, Royal Dutch Clinic, clinical workflows, patient journey, interoperability and KPI governance.
+            <div class="focus-card" style="background-image:url('https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=1200&q=85');">
+                <div class="focus-inner">
+                    <div class="focus-title">Healthcare & Digital Health</div>
+                    <div class="focus-text">Smart Hospitals, patient journeys, clinical workflows, interoperability and KPI governance.</div>
                 </div>
             </div>
             """,
@@ -946,10 +1020,10 @@ if page == "Home":
     with c2:
         st.markdown(
             """
-            <div class="focus-card">
-                <div class="focus-title">Life Sciences & Strategy</div>
-                <div class="focus-text">
-                GSK oncology market entry, commercial strategy, competitor benchmarking, stakeholder ecosystem and financial modelling.
+            <div class="focus-card" style="background-image:url('https://images.unsplash.com/photo-1579154341098-e4e158cc7f55?auto=format&fit=crop&w=1200&q=85');">
+                <div class="focus-inner">
+                    <div class="focus-title">Life Sciences & Strategy</div>
+                    <div class="focus-text">Oncology market entry, commercial strategy, competitive benchmarking and financial modelling.</div>
                 </div>
             </div>
             """,
@@ -959,27 +1033,34 @@ if page == "Home":
     with c3:
         st.markdown(
             """
-            <div class="focus-card">
-                <div class="focus-title">Transformation, AI & Operations</div>
-                <div class="focus-text">
-                SAP S/4HANA, DP World digital trade, FinWise AI MVP, Turfo operations and data-backed execution.
+            <div class="focus-card" style="background-image:url('https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=85');">
+                <div class="focus-inner">
+                    <div class="focus-title">Transformation & Operations</div>
+                    <div class="focus-text">SAP transformation, digital trade, startup growth, workflow design and execution discipline.</div>
                 </div>
             </div>
             """,
             unsafe_allow_html=True
         )
 
+    st.markdown('<div class="section-title">Career Journey</div>', unsafe_allow_html=True)
+    st.markdown(
+        '<div class="section-caption">A structured story from clinical healthcare to strategy, operations, digital health and AI-enabled business work.</div>',
+        unsafe_allow_html=True
+    )
+    st.plotly_chart(make_career_journey_chart(), use_container_width=True)
+
     st.markdown('<div class="section-title">Portfolio Coverage</div>', unsafe_allow_html=True)
     st.plotly_chart(make_project_category_chart(), use_container_width=True)
 
 # ------------------------------------------------------------
-# PROJECTS PAGE
+# PROJECTS
 # ------------------------------------------------------------
 
 elif page == "Projects":
     st.markdown('<div class="section-title">Project Library</div>', unsafe_allow_html=True)
     st.markdown(
-        '<div class="section-caption">Detailed case studies covering healthcare, pharma, transformation, AI, product, operations and analytics.</div>',
+        '<div class="section-caption">A detailed case-study library across healthcare, pharma, AI, transformation, operations and analytics.</div>',
         unsafe_allow_html=True
     )
 
@@ -987,7 +1068,7 @@ elif page == "Projects":
     if selected_categories:
         filtered_projects = [p for p in projects if p["category"] in selected_categories]
 
-    search_term = st.text_input("Search projects by keyword", placeholder="Example: healthcare, SAP, AI, oncology, operations")
+    search_term = st.text_input("Search projects", placeholder="Try: healthcare, SAP, AI, oncology, operations")
 
     if search_term:
         search_lower = search_term.lower()
@@ -1003,18 +1084,21 @@ elif page == "Projects":
 
     st.write(f"Showing {len(filtered_projects)} project(s).")
 
-    for project in filtered_projects:
-        render_project_card(project)
-        st.markdown("<br>", unsafe_allow_html=True)
+    for i in range(0, len(filtered_projects), 2):
+        cols = st.columns(2)
+        for j, col in enumerate(cols):
+            if i + j < len(filtered_projects):
+                with col:
+                    render_project_card(filtered_projects[i + j])
 
 # ------------------------------------------------------------
-# EXPERIENCE PAGE
+# EXPERIENCE
 # ------------------------------------------------------------
 
 elif page == "Experience":
     st.markdown('<div class="section-title">Experience Timeline</div>', unsafe_allow_html=True)
     st.markdown(
-        '<div class="section-caption">Professional and academic experience mapped into a coherent career story.</div>',
+        '<div class="section-caption">A coherent professional story across healthcare, EdTech, entrepreneurship and global MBA project work.</div>',
         unsafe_allow_html=True
     )
 
@@ -1031,7 +1115,6 @@ elif page == "Experience":
         )
 
     st.markdown('<div class="section-title">Experience Themes</div>', unsafe_allow_html=True)
-
     c1, c2 = st.columns(2)
 
     with c1:
@@ -1044,24 +1127,24 @@ elif page == "Experience":
     with c2:
         st.markdown("### How it connects to professional focus")
         st.write("• Healthcare strategy and digital transformation.")
-        st.write("• Medical affairs / scientific communication adjacent work.")
+        st.write("• Life sciences and scientific communication-adjacent work.")
         st.write("• Founder’s office and operations execution.")
         st.write("• Consulting, analyst and project management capability.")
 
 # ------------------------------------------------------------
-# SKILLS PAGE
+# SKILLS
 # ------------------------------------------------------------
 
 elif page == "Skills":
     st.markdown('<div class="section-title">Skills & Capability Map</div>', unsafe_allow_html=True)
     st.markdown(
-        '<div class="section-caption">Skills are grouped by capability area to make the portfolio easy to scan.</div>',
+        '<div class="section-caption">Grouped by capability area so recruiters can immediately understand where the portfolio fits.</div>',
         unsafe_allow_html=True
     )
 
     for category, items in skills.items():
         st.markdown(f"### {category}")
-        render_badges(items)
+        render_badges(items, "badge-cyan")
         st.markdown("<br>", unsafe_allow_html=True)
 
     st.markdown('<div class="section-title">Capability-to-Project Mapping</div>', unsafe_allow_html=True)
@@ -1078,7 +1161,7 @@ elif page == "Skills":
     st.dataframe(pd.DataFrame(mapping_data), use_container_width=True, hide_index=True)
 
 # ------------------------------------------------------------
-# ACHIEVEMENTS PAGE
+# ACHIEVEMENTS
 # ------------------------------------------------------------
 
 elif page == "Achievements":
@@ -1088,9 +1171,6 @@ elif page == "Achievements":
         unsafe_allow_html=True
     )
 
-    st.markdown("### Quantified Professional Highlights")
-
-    achievement_cols = st.columns(3)
     achievement_items = [
         ("3×", "Revenue growth at Turfo in 8 months"),
         ("35+", "Weekly engagements managed through Turfo"),
@@ -1103,97 +1183,33 @@ elif page == "Achievements":
         ("40%", "Commercial margin logic structured in LM Instruments project"),
     ]
 
-    for idx, (value, label) in enumerate(achievement_items):
-        with achievement_cols[idx % 3]:
-            render_metric_card(value, label)
+    for i in range(0, len(achievement_items), 3):
+        cols = st.columns(3)
+        for j, col in enumerate(cols):
+            if i + j < len(achievement_items):
+                with col:
+                    render_metric_card(achievement_items[i + j][0], achievement_items[i + j][1])
 
 # ------------------------------------------------------------
-# VOLUNTEER WORK PAGE
+# VOLUNTEER WORK
 # ------------------------------------------------------------
 
 elif page == "Volunteer Work":
     st.markdown('<div class="section-title">Volunteer Experience & Community Engagement</div>', unsafe_allow_html=True)
     st.markdown(
-        '<div class="section-caption">Public health, student leadership, industry engagement and community outreach experience.</div>',
+        '<div class="section-caption">Public health, student leadership, industry engagement and community outreach work.</div>',
         unsafe_allow_html=True
     )
 
-    vcols = st.columns(2)
-
-    for idx, item in enumerate(volunteer_experience):
-        with vcols[idx % 2]:
-            render_volunteer_card(item)
-            st.markdown("<br>", unsafe_allow_html=True)
-
-# ------------------------------------------------------------
-# EVIDENCE VAULT PAGE
-# ------------------------------------------------------------
-
-elif page == "Evidence Vault":
-    st.markdown('<div class="section-title">Evidence Vault</div>', unsafe_allow_html=True)
-    st.markdown(
-        '<div class="section-caption">Public-safe proof of work. Sensitive project details should be sanitised before publishing.</div>',
-        unsafe_allow_html=True
-    )
-
-    st.markdown(
-        """
-        <div class="warning-box">
-        Important: Do not upload confidential full reports, client-sensitive slides, internal financial assumptions,
-        or raw project documents publicly. Use sanitized screenshots, framework visuals and summaries instead.
-        </div>
-        """,
-        unsafe_allow_html=True
-    )
-
-    evidence_items = [
-        {
-            "title": "Smart Hospitals",
-            "safe_evidence": "SMART-DX framework visual, patient journey map, KPI governance summary, sanitized roadmap."
-        },
-        {
-            "title": "GSK Oncology",
-            "safe_evidence": "Market entry framework, competitor map without sensitive assumptions, commercial strategy summary."
-        },
-        {
-            "title": "FinWise",
-            "safe_evidence": "Stakeholder ecosystem, student-parent-school journey, service blueprint, scale roadmap."
-        },
-        {
-            "title": "Royal Dutch Clinic",
-            "safe_evidence": "Patient journey summary, operating model framework, anonymised research insights."
-        },
-        {
-            "title": "LM Instruments",
-            "safe_evidence": "AS-IS / TO-BE framework, transformation governance map, sanitized commercial logic."
-        },
-        {
-            "title": "DP World",
-            "safe_evidence": "Emerging technology use-case matrix and digital trade ecosystem map."
-        },
-        {
-            "title": "Turfo",
-            "safe_evidence": "Revenue growth chart, booking tracker screenshot after removing private customer/vendor details."
-        },
-    ]
-
-    for item in evidence_items:
-        with st.expander(item["title"]):
-            st.write(item["safe_evidence"])
-
-    st.markdown("### Optional Upload Area")
-    st.write("Use this locally while preparing screenshots. Do not upload private documents to a public app.")
-    uploaded_file = st.file_uploader("Upload a sanitized image or PDF for preview", type=["png", "jpg", "jpeg", "pdf"])
-
-    if uploaded_file is not None:
-        st.success(f"Uploaded: {uploaded_file.name}")
-        if uploaded_file.type.startswith("image"):
-            st.image(uploaded_file, use_container_width=True)
-        else:
-            st.info("PDF uploaded. For public deployment, ensure it is sanitized.")
+    for i in range(0, len(volunteer_experience), 2):
+        cols = st.columns(2)
+        for j, col in enumerate(cols):
+            if i + j < len(volunteer_experience):
+                with col:
+                    render_volunteer_card(volunteer_experience[i + j])
 
 # ------------------------------------------------------------
-# CONTACT PAGE
+# CONTACT
 # ------------------------------------------------------------
 
 elif page == "Contact":
@@ -1206,13 +1222,20 @@ elif page == "Contact":
     c1, c2 = st.columns([1.2, 1])
 
     with c1:
-        st.markdown("### Dr. Shalini Arun Prakash")
-        st.write("Healthcare Strategy · Digital Health · Life Sciences · Operations")
-        st.write("Location: Chennai, India")
-        st.write("Email: shaliniarun23@gmail.com")
-        st.write("LinkedIn: linkedin.com/in/shaliniarun")
-
-        st.markdown("### Professional Focus Areas")
+        st.markdown(
+            """
+            <div class="contact-card">
+                <h3>Shalini Arun Prakash</h3>
+                <p><b>Focus:</b> Healthcare Strategy · Digital Health · Life Sciences · Operations</p>
+                <p><b>Location:</b> India</p>
+                <p><b>Email:</b> shaliniarun23@gmail.com</p>
+                <p><b>LinkedIn:</b> linkedin.com/in/shaliniarun</p>
+                <br>
+                <p><b>Professional Focus Areas</b></p>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
         render_badges([
             "Healthcare Strategy",
             "Digital Health Transformation",
@@ -1222,31 +1245,31 @@ elif page == "Contact":
             "Enterprise Transformation",
             "Market Research",
             "Stakeholder Management"
-        ])
+        ], "badge-green")
 
     with c2:
-        st.markdown("### Download Resume")
+        st.markdown(
+            """
+            <div class="contact-card">
+                <h3>Portfolio Use</h3>
+                <p>This portfolio can be shared in LinkedIn, resume headers, referrals, recruiter follow-ups and job applications.</p>
+                <p>Detailed project files and confidential reports are available only on request.</p>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
 
+        st.markdown("### Download Resume")
         if RESUME_PATH.exists():
             with open(RESUME_PATH, "rb") as file:
                 st.download_button(
                     label="Download Resume PDF",
                     data=file,
-                    file_name="Dr_Shalini_Arun_Prakash_Resume.pdf",
+                    file_name="Shalini_Arun_Prakash_Resume.pdf",
                     mime="application/pdf"
                 )
         else:
-            st.warning(
-                "Resume file not found. Add your resume as assets/resume.pdf in your GitHub repository."
-            )
-
-        st.markdown("### Portfolio Use")
-        st.write("Share this link in:")
-        st.write("• LinkedIn profile featured section")
-        st.write("• Resume header")
-        st.write("• Job applications")
-        st.write("• Referral messages")
-        st.write("• Recruiter follow-ups")
+            st.warning("Resume file not found. Add your resume as assets/resume.pdf in GitHub.")
 
 # ------------------------------------------------------------
 # FOOTER
@@ -1255,8 +1278,8 @@ elif page == "Contact":
 st.markdown("---")
 st.markdown(
     """
-    <div style="text-align:center; color:#9aaabe; font-size:0.86rem;">
-        Built as a public-safe professional portfolio. Detailed reports and confidential documents available only on request.
+    <div style="text-align:center; color:#bfdbfe; font-size:0.86rem;">
+        Designed as a public-safe professional portfolio. Detailed reports and confidential documents available only on request.
     </div>
     """,
     unsafe_allow_html=True
