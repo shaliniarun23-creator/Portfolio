@@ -1,5 +1,4 @@
 import streamlit as st
-from pathlib import Path
 import pandas as pd
 import plotly.express as px
 
@@ -13,14 +12,6 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded"
 )
-
-# ------------------------------------------------------------
-# ASSET PATHS
-# ------------------------------------------------------------
-
-BASE_DIR = Path(__file__).parent
-ASSETS_DIR = BASE_DIR / "assets"
-RESUME_PATH = ASSETS_DIR / "resume.pdf"
 
 # ------------------------------------------------------------
 # CSS
@@ -37,10 +28,10 @@ st.markdown(
 
     .stApp {
         background:
-            radial-gradient(circle at 5% 10%, rgba(255, 87, 127, 0.22), transparent 27%),
-            radial-gradient(circle at 88% 8%, rgba(0, 215, 255, 0.20), transparent 28%),
-            radial-gradient(circle at 70% 90%, rgba(139, 92, 246, 0.22), transparent 34%),
-            linear-gradient(135deg, #080816 0%, #0b1020 45%, #111827 100%);
+            radial-gradient(circle at 0% 0%, rgba(255, 119, 168, 0.20), transparent 26%),
+            radial-gradient(circle at 100% 4%, rgba(56, 189, 248, 0.22), transparent 28%),
+            radial-gradient(circle at 80% 100%, rgba(167, 139, 250, 0.18), transparent 32%),
+            linear-gradient(135deg, #070816 0%, #10172a 48%, #0b1120 100%);
         color: #f8fafc;
     }
 
@@ -49,15 +40,14 @@ st.markdown(
     header {visibility: hidden;}
 
     .block-container {
-        padding-top: 2rem;
+        padding-top: 1.3rem;
         padding-bottom: 3rem;
         max-width: 1320px;
     }
 
     section[data-testid="stSidebar"] {
-        background:
-            linear-gradient(180deg, rgba(15, 23, 42, 0.98), rgba(2, 6, 23, 0.96));
-        border-right: 1px solid rgba(255,255,255,0.08);
+        background: rgba(7, 10, 25, 0.96);
+        border-right: 1px solid rgba(255,255,255,0.10);
     }
 
     section[data-testid="stSidebar"] * {
@@ -66,76 +56,144 @@ st.markdown(
 
     h1, h2, h3, h4 {
         color: #ffffff !important;
-        letter-spacing: -0.04em;
+        letter-spacing: -0.035em;
     }
 
     p, li, span, div {
         color: #dbeafe;
     }
 
-    .hero-wrap {
+    .top-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.4rem;
+        padding: 0.85rem 1rem;
+        border-radius: 999px;
+        background: rgba(255,255,255,0.07);
+        border: 1px solid rgba(255,255,255,0.12);
+        backdrop-filter: blur(16px);
+        box-shadow: 0 18px 55px rgba(0,0,0,0.22);
+    }
+
+    .brand-mark {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-weight: 900;
+        color: #ffffff;
+        font-size: 1rem;
+    }
+
+    .brand-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #67e8f9, #f9a8d4, #fde68a);
+        box-shadow: 0 0 22px rgba(103,232,249,0.75);
+    }
+
+    .nav-pill {
+        display: inline-block;
+        padding: 0.45rem 0.8rem;
+        margin-left: 0.3rem;
+        border-radius: 999px;
+        color: #cbd5e1;
+        font-size: 0.82rem;
+        font-weight: 700;
+        background: rgba(255,255,255,0.05);
+        border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .hero-shell {
         position: relative;
         overflow: hidden;
-        padding: 3.4rem;
         border-radius: 36px;
+        min-height: 650px;
         background:
-            linear-gradient(135deg, rgba(255,255,255,0.13), rgba(255,255,255,0.045)),
-            url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=85');
+            linear-gradient(90deg, rgba(5, 8, 22, 0.96), rgba(5, 8, 22, 0.80), rgba(5, 8, 22, 0.40)),
+            url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=90');
         background-size: cover;
         background-position: center;
         border: 1px solid rgba(255,255,255,0.16);
-        box-shadow: 0 30px 95px rgba(0,0,0,0.42);
-        margin-bottom: 1.8rem;
-    }
-
-    .hero-overlay {
-        position: absolute;
-        inset: 0;
-        background:
-            linear-gradient(90deg, rgba(2,6,23,0.92), rgba(2,6,23,0.70), rgba(2,6,23,0.35));
-        z-index: 0;
+        box-shadow: 0 30px 95px rgba(0,0,0,0.45);
+        margin-bottom: 2rem;
     }
 
     .hero-content {
         position: relative;
         z-index: 1;
-        max-width: 860px;
+        max-width: 980px;
+        padding: 4rem 4rem 3.2rem 4rem;
     }
 
-    .eyebrow {
-        display: inline-block;
-        padding: 0.45rem 0.85rem;
+    .name-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.65rem;
+        padding: 0.65rem 1.05rem;
         border-radius: 999px;
-        color: #03111f;
-        background: linear-gradient(90deg, #67e8f9, #f9a8d4, #fde68a);
-        font-weight: 900;
-        font-size: 0.76rem;
-        letter-spacing: 0.08em;
+        background: linear-gradient(90deg, rgba(103,232,249,0.95), rgba(249,168,212,0.95), rgba(253,230,138,0.95));
+        color: #07111f;
+        font-size: 0.9rem;
+        font-weight: 950;
+        letter-spacing: 0.045em;
         text-transform: uppercase;
-        margin-bottom: 1.2rem;
+        margin-bottom: 1.4rem;
+        box-shadow: 0 16px 45px rgba(103,232,249,0.16);
     }
 
     .hero-title {
-        font-size: 4rem;
-        line-height: 0.98;
+        font-size: clamp(3rem, 6.6vw, 6.8rem);
+        line-height: 0.94;
         font-weight: 950;
         color: #ffffff;
-        margin-bottom: 1rem;
-        text-shadow: 0 8px 40px rgba(0,0,0,0.38);
+        margin-bottom: 1.35rem;
+        max-width: 1120px;
+        text-shadow: 0 12px 45px rgba(0,0,0,0.42);
     }
 
-    .hero-subtitle {
-        font-size: 1.2rem;
-        color: #a7f3d0;
-        font-weight: 800;
-        margin-bottom: 1.2rem;
+    .highlight-name {
+        background: linear-gradient(90deg, #67e8f9, #f9a8d4, #fde68a);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        display: inline-block;
     }
 
-    .hero-text {
-        font-size: 1.05rem;
-        line-height: 1.75;
+    .hero-subline {
+        font-size: 1.18rem;
+        line-height: 1.7;
+        max-width: 780px;
         color: #e0f2fe;
-        max-width: 820px;
+        margin-bottom: 1.6rem;
+    }
+
+    .hero-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+        margin-top: 2rem;
+        max-width: 1000px;
+    }
+
+    .hero-mini-card {
+        padding: 1rem;
+        border-radius: 22px;
+        background: rgba(255,255,255,0.09);
+        border: 1px solid rgba(255,255,255,0.13);
+        backdrop-filter: blur(14px);
+    }
+
+    .hero-mini-card b {
+        color: #ffffff;
+        font-size: 0.95rem;
+    }
+
+    .hero-mini-card p {
+        color: #cbd5e1;
+        font-size: 0.86rem;
+        margin: 0.35rem 0 0 0;
+        line-height: 1.45;
     }
 
     .badge {
@@ -169,14 +227,30 @@ st.markdown(
         border: 1px solid rgba(52, 211, 153, 0.34);
     }
 
+    .section-title {
+        font-size: 2.35rem;
+        font-weight: 950;
+        color: #ffffff;
+        margin-top: 2.7rem;
+        margin-bottom: 0.55rem;
+    }
+
+    .section-caption {
+        color: #bfdbfe;
+        font-size: 1rem;
+        margin-bottom: 1.35rem;
+        line-height: 1.65;
+        max-width: 920px;
+    }
+
     .metric-card {
         position: relative;
         overflow: hidden;
         background: linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.045));
         border: 1px solid rgba(255,255,255,0.13);
-        border-radius: 26px;
+        border-radius: 28px;
         padding: 1.35rem;
-        min-height: 145px;
+        min-height: 150px;
         box-shadow: 0 18px 50px rgba(0, 0, 0, 0.25);
         margin-bottom: 1rem;
     }
@@ -184,11 +258,11 @@ st.markdown(
     .metric-card:before {
         content: "";
         position: absolute;
-        width: 120px;
-        height: 120px;
-        right: -35px;
-        top: -35px;
-        background: radial-gradient(circle, rgba(103,232,249,0.35), transparent 70%);
+        width: 130px;
+        height: 130px;
+        right: -40px;
+        top: -40px;
+        background: radial-gradient(circle, rgba(249,168,212,0.35), transparent 70%);
     }
 
     .metric-value {
@@ -206,51 +280,41 @@ st.markdown(
         z-index: 1;
     }
 
-    .section-title {
-        font-size: 2.25rem;
-        font-weight: 950;
-        color: #ffffff;
-        margin-top: 2.7rem;
-        margin-bottom: 0.55rem;
-    }
-
-    .section-caption {
-        color: #bfdbfe;
-        font-size: 1rem;
-        margin-bottom: 1.35rem;
-        line-height: 1.6;
-        max-width: 920px;
-    }
-
     .focus-card {
         position: relative;
         overflow: hidden;
-        min-height: 230px;
-        border-radius: 30px;
+        min-height: 260px;
+        border-radius: 32px;
         border: 1px solid rgba(255,255,255,0.16);
         box-shadow: 0 20px 60px rgba(0,0,0,0.32);
         padding: 1.5rem;
         background-size: cover;
         background-position: center;
         margin-bottom: 1rem;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .focus-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 26px 75px rgba(0,0,0,0.38);
     }
 
     .focus-card:after {
         content: "";
         position: absolute;
         inset: 0;
-        background: linear-gradient(180deg, rgba(2,6,23,0.20), rgba(2,6,23,0.88));
+        background: linear-gradient(180deg, rgba(2,6,23,0.12), rgba(2,6,23,0.90));
         z-index: 0;
     }
 
     .focus-inner {
         position: relative;
         z-index: 1;
-        margin-top: 5.4rem;
+        margin-top: 7rem;
     }
 
     .focus-title {
-        font-size: 1.35rem;
+        font-size: 1.42rem;
         font-weight: 950;
         color: #ffffff;
         margin-bottom: 0.55rem;
@@ -258,7 +322,7 @@ st.markdown(
 
     .focus-text {
         color: #dbeafe;
-        line-height: 1.55;
+        line-height: 1.6;
         font-size: 0.95rem;
     }
 
@@ -266,18 +330,24 @@ st.markdown(
         overflow: hidden;
         background: linear-gradient(145deg, rgba(255,255,255,0.11), rgba(255,255,255,0.042));
         border: 1px solid rgba(255,255,255,0.14);
-        border-radius: 30px;
+        border-radius: 32px;
         padding: 0;
-        margin-bottom: 1.1rem;
+        margin-bottom: 1.25rem;
         box-shadow: 0 20px 62px rgba(0, 0, 0, 0.28);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .project-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 26px 80px rgba(0, 0, 0, 0.36);
     }
 
     .project-img {
         width: 100%;
-        height: 245px;
+        height: 250px;
         object-fit: cover;
         border-bottom: 1px solid rgba(255,255,255,0.12);
-        opacity: 0.94;
+        opacity: 0.95;
     }
 
     .project-body {
@@ -367,16 +437,6 @@ st.markdown(
         font-weight: 900;
     }
 
-    .stDownloadButton button {
-        background: linear-gradient(90deg, #67e8f9, #f9a8d4, #fde68a);
-        color: #03111f;
-        border-radius: 999px;
-        border: none;
-        padding: 0.78rem 1.25rem;
-        font-weight: 950;
-        box-shadow: 0 14px 40px rgba(103,232,249,0.14);
-    }
-
     .stDataFrame {
         border-radius: 24px;
         overflow: hidden;
@@ -387,6 +447,24 @@ st.markdown(
         height: 1px;
         background: rgba(255,255,255,0.12);
         margin: 2rem 0;
+    }
+
+    @media (max-width: 900px) {
+        .hero-content {
+            padding: 2.2rem;
+        }
+
+        .hero-title {
+            font-size: 3.2rem;
+        }
+
+        .hero-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .nav-pill {
+            display: none;
+        }
     }
     </style>
     """,
@@ -963,23 +1041,54 @@ with st.sidebar:
 if page == "Home":
     st.markdown(
         """
-        <div class="hero-wrap">
-            <div class="hero-overlay"></div>
+        <div class="top-nav">
+            <div class="brand-mark">
+                <span class="brand-dot"></span>
+                <span>Shalini Arun Prakash</span>
+            </div>
+            <div>
+                <span class="nav-pill">Healthcare</span>
+                <span class="nav-pill">Strategy</span>
+                <span class="nav-pill">Operations</span>
+                <span class="nav-pill">AI</span>
+            </div>
+        </div>
+
+        <div class="hero-shell">
             <div class="hero-content">
-                <div class="eyebrow">Healthcare × Strategy × Execution × AI</div>
-                <div class="hero-title">I turn complex problems into structured, human-centered business solutions.</div>
-                <div class="hero-subtitle">Shalini Arun Prakash · BDS + Global MBA</div>
-                <div class="hero-text">
-                    A portfolio spanning healthcare transformation, life sciences strategy, EdTech delivery,
-                    startup operations, AI-enabled product thinking, enterprise transformation and research.
-                    Built to show not just what I have done, but how I think, structure, execute and create impact.
+                <div class="name-chip">Shalini Arun Prakash · BDS + Global MBA</div>
+
+                <div class="hero-title">
+                    Building <span class="highlight-name">healthcare, strategy</span><br>
+                    and operations stories with evidence.
                 </div>
-                <br>
+
+                <div class="hero-subline">
+                    A vibrant portfolio spanning digital health transformation, life sciences strategy,
+                    EdTech delivery, startup operations, AI-enabled product thinking, enterprise transformation
+                    and research-backed business problem solving.
+                </div>
+
                 <span class="badge badge-cyan">Digital Health</span>
                 <span class="badge badge-pink">Life Sciences Strategy</span>
                 <span class="badge badge-green">Startup Execution</span>
                 <span class="badge">AI + Analytics</span>
                 <span class="badge">Operations</span>
+
+                <div class="hero-grid">
+                    <div class="hero-mini-card">
+                        <b>Clinical foundation</b>
+                        <p>BDS background with patient care, documentation and healthcare workflow exposure.</p>
+                    </div>
+                    <div class="hero-mini-card">
+                        <b>Business execution</b>
+                        <p>Startup operations, EdTech performance delivery and stakeholder coordination.</p>
+                    </div>
+                    <div class="hero-mini-card">
+                        <b>Strategy projects</b>
+                        <p>Healthcare, pharma, SAP, digital trade, AI product and research-led projects.</p>
+                    </div>
+                </div>
             </div>
         </div>
         """,
@@ -998,7 +1107,7 @@ if page == "Home":
 
     st.markdown('<div class="section-title">Signature Capability Areas</div>', unsafe_allow_html=True)
     st.markdown(
-        '<div class="section-caption">The portfolio is designed like a case room: quick strategic overview first, detailed project evidence next.</div>',
+        '<div class="section-caption">Designed like a website portfolio: identity first, capability proof next, detailed case studies after that.</div>',
         unsafe_allow_html=True
     )
 
@@ -1254,22 +1363,15 @@ elif page == "Contact":
                 <h3>Portfolio Use</h3>
                 <p>This portfolio can be shared in LinkedIn, resume headers, referrals, recruiter follow-ups and job applications.</p>
                 <p>Detailed project files and confidential reports are available only on request.</p>
+                <br>
+                <p><b>Best viewed as:</b></p>
+                <p>• Project evidence portfolio</p>
+                <p>• Career story dashboard</p>
+                <p>• Strategy and healthcare proof-of-work profile</p>
             </div>
             """,
             unsafe_allow_html=True
         )
-
-        st.markdown("### Download Resume")
-        if RESUME_PATH.exists():
-            with open(RESUME_PATH, "rb") as file:
-                st.download_button(
-                    label="Download Resume PDF",
-                    data=file,
-                    file_name="Shalini_Arun_Prakash_Resume.pdf",
-                    mime="application/pdf"
-                )
-        else:
-            st.warning("Resume file not found. Add your resume as assets/resume.pdf in GitHub.")
 
 # ------------------------------------------------------------
 # FOOTER
